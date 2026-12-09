@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ana Elisa &amp; Guilherme</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap">
+<style>
+:root{
+  --w:min(340px,78vw,calc((100vh - 9rem)/1.5));
+  --sage:#a3be86; --sage-d:#8fae72; --line:#97b378; --leaf:#55703a;
+  --slate:#6b7b82; --ink:#3a3f4a; --paper:#fbf8f1;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --script:"Pinyon Script","Brush Script MT",cursive;
+}
+@supports (height:100dvh){:root{--w:min(340px,78vw,calc((100dvh - 9rem)/1.5))}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  display:grid;place-items:center;overflow:hidden;color:var(--ink);
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+  font-family:var(--serif);
+  background:radial-gradient(90% 70% at 50% 40%,#46503f,#232a25);
+}
+main{display:grid;justify-items:center;gap:1.6rem;width:100%;padding:1rem}
+.hint{margin:0;color:#dfe8cf;font-style:italic;font-size:1.1rem;text-align:center;min-height:1.4em;transition:opacity .5s}
+
+.book{position:relative;width:var(--w);height:calc(var(--w)*1.5);perspective:1800px}
+
+/* ---------- página do convite ---------- */
+.page{
+  position:absolute;inset:0;border-radius:2px 6px 6px 2px;background-color:var(--paper);
+  box-shadow:2px 2px 0 #efe7d3,4px 4px 0 #e6dcc4,6px 9px 18px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:calc(var(--w)*.09) calc(var(--w)*.05) calc(var(--w)*.07);
+  background-image:radial-gradient(70% 30% at 55% 20%,rgba(190,212,230,.35),transparent 70%),
+                   radial-gradient(50% 20% at 8% 3%,rgba(210,225,190,.4),transparent 70%);
+}
+.page > *{opacity:0;transition:opacity .9s}
+.book.open .page > *{opacity:1}
+.book.open .page > :nth-child(1){transition-delay:.9s}
+.book.open .page > :nth-child(2){transition-delay:1.2s}
+.book.open .page > :nth-child(3){transition-delay:1.5s}
+.book.open .page > :nth-child(4){transition-delay:1.7s}
+.book.open .page > :nth-child(5){transition-delay:1.9s}
+.lema{margin:0;font-weight:600;color:var(--slate);text-transform:uppercase;
+  letter-spacing:.16em;line-height:1.7;font-size:calc(var(--w)*.04)}
+.art{flex:1;width:100%;display:flex;align-items:center}
+.art svg{width:100%;height:auto;display:block}
+.nomes{margin:0;font-family:var(--script);font-weight:400;color:var(--ink);
+  font-size:calc(var(--w)*.1);line-height:1.1;white-space:nowrap}
+.nomes i{font-style:normal;font-size:.7em;margin:0 .15em}
+.data{margin:calc(var(--w)*.025) 0 calc(var(--w)*.05);color:var(--slate);font-weight:600;
+  letter-spacing:.3em;font-size:calc(var(--w)*.05);padding-left:.3em}
+.page a{
+  text-decoration:none;font-weight:600;font-size:calc(var(--w)*.05);letter-spacing:.08em;
+  color:var(--leaf);border:1px solid var(--line);padding:.5em 1.4em;border-radius:999px;
+  background:rgba(163,190,134,.15);
+}
+.page a:hover{background:rgba(163,190,134,.4)}
+.page a:focus-visible,.cover:focus-visible{outline:3px solid #d6a642;outline-offset:4px}
+
+/* ---------- capa ---------- */
+.cover{
+  position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform 1.9s cubic-bezier(.6,.05,.25,1);cursor:pointer;
+}
+.cover:hover{transform:rotateY(-6deg)}
+.book.open .cover{transform:rotateY(-166deg);cursor:default}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:3px 9px 9px 3px;overflow:hidden}
+.front{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(135deg,var(--sage),var(--sage-d));
+  box-shadow:0 16px 34px rgba(0,0,0,.55),inset 7px 0 10px -4px rgba(40,60,25,.55);
+}
+.front svg{width:100%;height:100%;display:block}
+.back{
+  transform:rotateY(180deg);background:#eef1e0;
+  box-shadow:inset 0 0 0 calc(var(--w)*.05) #e4ead2,inset 0 0 0 calc(var(--w)*.052) var(--line);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .cover,.page > *,.hint{transition-duration:.01s;transition-delay:0s !important}
+}
+</style>
+</head>
+<body>
+
+<!-- Ilustração da igreja (reutilizada na capa e na página) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wc" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/>
+    </filter>
+    <filter id="emb" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="1" dy="1" stdDeviation=".5" flood-color="#ffffff" flood-opacity=".55"/>
+      <feDropShadow dx="-1" dy="-1" stdDeviation=".5" flood-color="#2f4a1c" flood-opacity=".5"/>
+    </filter>
+    <pattern id="barras" width="6" height="14" patternUnits="userSpaceOnUse">
+      <line x1="3" y1="0" x2="3" y2="14" stroke="#6f6a60" stroke-width=".8"/>
+    </pattern>
+    <symbol id="igreja" viewBox="0 0 300 190">
+      <g filter="url(#wc)">
+        <ellipse cx="150" cy="184" rx="150" ry="6" fill="#cfd8bd" opacity=".7"/>
+        <!-- árvores -->
+        <rect x="15" y="118" width="5" height="64" fill="#8b7a62"/>
+        <ellipse cx="18" cy="98" rx="22" ry="36" fill="#a9c28f" opacity=".8"/>
+        <ellipse cx="11" cy="108" rx="14" ry="24" fill="#c6d8ab" opacity=".75"/>
+        <rect x="281" y="124" width="5" height="58" fill="#8b7a62"/>
+        <ellipse cx="283" cy="104" rx="20" ry="34" fill="#b4cb9a" opacity=".8"/>
+        <ellipse cx="290" cy="112" rx="12" ry="22" fill="#cfdfb6" opacity=".75"/>
+        <!-- alas laterais -->
+        <rect x="58" y="116" width="70" height="64" fill="#f3eee2" stroke="#b5ab97" stroke-width=".8"/>
+        <rect x="58" y="110" width="70" height="6" fill="#e4dccb" stroke="#b5ab97" stroke-width=".6"/>
+        <rect x="172" y="116" width="70" height="64" fill="#f3eee2" stroke="#b5ab97" stroke-width=".8"/>
+        <rect x="172" y="110" width="70" height="6" fill="#e4dccb" stroke="#b5ab97" stroke-width=".6"/>
+        <g fill="#f3eee2" stroke="#b5ab97" stroke-width=".8">
+          <rect x="44" y="90" width="14" height="90"/><rect x="242" y="90" width="14" height="90"/>
+        </g>
+        <g fill="#8f9aa3">
+          <polygon points="43,90 51,60 59,90"/><polygon points="241,90 249,60 257,90"/>
+        </g>
+        <!-- janelas ogivais -->
+        <g fill="#9db4c4" stroke="#7d93a3" stroke-width=".8">
+          <path d="M66 160V142Q73 126 80 142V160Z"/><path d="M100 160V142Q107 126 114 142V160Z"/>
+          <path d="M186 160V142Q193 126 200 142V160Z"/><path d="M220 160V142Q227 126 234 142V160Z"/>
+          <path d="M46 150V138Q51 128 56 138V150Z"/><path d="M244 150V138Q249 128 254 138V150Z"/>
+        </g>
+        <!-- torre central -->
+        <rect x="122" y="60" width="56" height="120" fill="#f7f2e6" stroke="#b5ab97" stroke-width=".8"/>
+        <g fill="#8f9aa3">
+          <polygon points="121,60 124,42 127,60"/><polygon points="173,60 176,42 179,60"/>
+          <polygon points="126,60 150,12 174,60"/>
+        </g>
+        <path d="M150 12V0M145 5H155" stroke="#6f7a82" stroke-width="1.6"/>
+        <circle cx="150" cy="78" r="8" fill="#fffdf6" stroke="#a79d88" stroke-width=".9"/>
+        <path d="M150 78V72M150 78L154 80" stroke="#6f6a60" stroke-width=".9"/>
+        <path d="M139 132V108Q150 88 161 108V132Z" fill="#e0b070" stroke="#a9834a" stroke-width=".8"/>
+        <path d="M145 130V104M150 130V98M155 130V104" stroke="#a9834a" stroke-width=".6"/>
+        <!-- porta -->
+        <path d="M136 180V156Q150 138 164 156V180Z" fill="#b88a52" stroke="#7f5d33" stroke-width="1"/>
+        <path d="M150 145V180" stroke="#7f5d33" stroke-width=".8"/>
+        <rect x="128" y="178" width="44" height="5" fill="#d9d1bd"/>
+        <!-- grade -->
+        <rect x="0" y="168" width="118" height="14" fill="url(#barras)"/>
+        <rect x="0" y="167" width="118" height="2" fill="#6f6a60"/>
+        <rect x="182" y="168" width="118" height="14" fill="url(#barras)"/>
+        <rect x="182" y="167" width="118" height="2" fill="#6f6a60"/>
+        <g fill="#d8d0bc" stroke="#a79d88" stroke-width=".6">
+          <rect x="114" y="162" width="6" height="20"/><rect x="180" y="162" width="6" height="20"/>
+          <rect x="2" y="162" width="6" height="20"/><rect x="292" y="162" width="6" height="20"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <div class="book" id="book">
+
+    <!-- Convite (aparece quando a capa abre) -->
+    <section class="page" id="page" aria-hidden="true">
+      <p class="lema" id="lema"></p>
+      <div class="art">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Ilustração de uma igreja"><use href="#igreja"/></svg>
+      </div>
+      <p class="nomes" id="nomes"></p>
+      <p class="data" id="data"></p>
+      <a id="link" href="#" rel="noopener" tabindex="-1"></a>
+    </section>
+
+    <!-- Capa do livro -->
+    <div class="cover" id="cover" role="button" tabindex="0" aria-expanded="false" aria-label="Abrir o convite">
+      <div class="face front">
+        <svg viewBox="0 0 300 450" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov"><ellipse cx="150" cy="215" rx="76" ry="98"/></clipPath>
+            <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#bcd3e6"/><stop offset=".7" stop-color="#eef0e8"/><stop offset="1" stop-color="#f6f1e2"/>
+            </linearGradient>
+          </defs>
+          <g filter="url(#emb)" fill="none" stroke="#97b378" stroke-width="2.2" stroke-linecap="round">
+            <path id="ondas"/>
+            <path d="M26 0V450" stroke-width="2"/>
+            <rect x="36" y="16" width="250" height="418" rx="3" stroke-width="1.6"/>
+            <ellipse cx="150" cy="215" rx="82" ry="104" stroke-width="3.5"/>
+            <ellipse cx="150" cy="215" rx="87" ry="109" stroke-width="1.4"/>
+            <g id="enfeite" stroke-width="1.8"></g>
+          </g>
+          <g clip-path="url(#ov)">
+            <rect x="60" y="110" width="180" height="210" fill="url(#ceu)"/>
+            <rect x="60" y="285" width="180" height="40" fill="#b9cba0"/>
+            <use href="#igreja" x="32" y="148" width="236" height="149.5"/>
+          </g>
+          <ellipse cx="150" cy="215" rx="76" ry="98" fill="none" stroke="#6f8a52" stroke-opacity=".45" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="face back"></div>
+    </div>
+  </div>
+  <p class="hint" id="hint"></p>
+</main>
+
+<script>
+// Edite aqui os textos e o destino do link:
+var CONFIG = {
+  dica:   "Toque na capa para abrir",
+  lema:   "Um dia que será<br>inesquecível",
+  nomes:  "Ana Elisa <i>&amp;</i> Guilherme",
+  data:   "24.04.2027",
+  linkTexto: "Acessar o site",
+  linkUrl:   "https://example.com"
+};
+
+(function(){
+  // Ondas em relevo nos cantos da capa
+  var d='';
+  for(var i=0;i<6;i++){
+    d+='M'+(-6+i*9)+' -5C'+(26+i*9)+' 40 '+(-14+i*7)+' 95 '+(14+i*6)+' 150';
+    d+='M'+(306-i*9)+' -5C'+(274-i*9)+' 40 '+(314-i*7)+' 95 '+(286-i*6)+' 150';
+    d+='M'+(-6+i*9)+' 455C'+(30+i*9)+' 410 '+(-10+i*7)+' 370 '+(20+i*6)+' 330';
+    d+='M'+(306-i*9)+' 455C'+(270-i*9)+' 410 '+(310-i*7)+' 370 '+(280-i*6)+' 330';
+  }
+  document.getElementById('ondas').setAttribute('d',d);
+
+  // Moldura ornamental em volta do oval
+  var cx=150,cy=215,rx=95,ry=117,n=30,o='';
+  for(var k=0;k<n;k++){
+    var t=k/n*2*Math.PI, x=cx+rx*Math.cos(t), y=cy+ry*Math.sin(t),
+        a=Math.atan2(ry*Math.cos(t),-rx*Math.sin(t))*180/Math.PI, s=k%2?1:-1;
+    o+='<path transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+a.toFixed(1)+') scale(1 '+s+')" d="M0 0c6 -9 16 -9 20 -2c3 6 -3 10 -7 6"/>';
+    var t2=t+Math.PI/n;
+    o+='<circle cx="'+(cx+(rx+6)*Math.cos(t2)).toFixed(1)+'" cy="'+(cy+(ry+6)*Math.sin(t2)).toFixed(1)+'" r="1.4" fill="#97b378"/>';
+  }
+  var fl='<path d="M150 98c-10 -10 -26 -6 -26 4c0 8 10 8 10 2"/><path d="M150 98c10 -10 26 -6 26 4c0 8 -10 8 -10 2"/><path d="M150 98c-5 -8 -5 -14 0 -22c5 8 5 14 0 22z"/><circle cx="150" cy="70" r="2.4" fill="#97b378"/>';
+  o+='<g>'+fl+'</g><g transform="translate(0 430) scale(1 -1)">'+fl+'</g>';
+  document.getElementById('enfeite').innerHTML=o;
+
+  // Conteúdo
+  var book=document.getElementById('book'), cover=document.getElementById('cover'),
+      page=document.getElementById('page'), link=document.getElementById('link'),
+      hint=document.getElementById('hint');
+  document.getElementById('lema').innerHTML=CONFIG.lema;
+  document.getElementById('nomes').innerHTML=CONFIG.nomes;
+  document.getElementById('data').textContent=CONFIG.data;
+  link.textContent=CONFIG.linkTexto; link.href=CONFIG.linkUrl;
+  hint.textContent=CONFIG.dica;
+
+  function abrir(){
+    if(book.classList.contains('open')) return;
+    book.classList.add('open');
+    cover.setAttribute('aria-expanded','true');
+    cover.setAttribute('aria-label','Convite aberto');
+    cover.tabIndex=-1;
+    page.setAttribute('aria-hidden','false');
+    link.tabIndex=0;
+    hint.style.opacity=0;
+    setTimeout(function(){ link.focus({preventScroll:true}); },2200);
+  }
+  cover.addEventListener('click',abrir);
+  cover.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abrir(); }
+  });
+})();
+</script>
+</body>
+</html>
