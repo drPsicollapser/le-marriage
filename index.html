@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Ana Elisa &amp; Guilherme</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap">
+<style>
+:root{
+  --peach:#F9DBBD;
+  --rose-light:#FFA5AB;
+  --rose-mid:#DA627D;
+  --berry:#A53860;
+  --wine:#450920;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --script:"Pinyon Script","Brush Script MT",cursive;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;width:100%;margin:0;padding:0;overflow:hidden}
+body{
+  font-family:var(--serif);
+  color:var(--wine);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(249,219,189,.16), transparent 55%),
+    radial-gradient(95% 75% at 50% 50%, #2a1119, #11060a);
+}
+
+.scene{
+  position:relative;
+  width:100vw;height:100vh;height:100dvh;
+  display:flex;align-items:center;justify-content:center;
+  perspective:2400px;
+  padding:max(12px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+  overflow:hidden;
+}
+
+/* Caixa base dimensionada à proporção real do vitral */
+.stage{
+  position:relative;
+  width:auto;
+  height:min(90dvh, 820px);
+  max-width:94vw;
+  aspect-ratio: 3 / 4.25;
+  display:flex;align-items:center;justify-content:center;
+  transform-style:preserve-3d;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 25px 55px rgba(0,0,0,.82);
+}
+
+/* ---------- Conteúdo Interno (cartao-canva.jpg + botão final) ---------- */
+.inner{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border-radius:12px;
+  background-color:#e8dfd1;
+  display:flex;align-items:center;justify-content:center;
+  z-index:1;
+  opacity:0;
+  transform:scale(.97);
+  overflow:hidden;
+  transition:opacity 1.1s cubic-bezier(.25,1,.5,1) .35s, transform 1.1s cubic-bezier(.25,1,.5,1) .35s;
+}
+.scene.open .inner{
+  opacity:1;
+  transform:scale(1);
+}
+
+.card-image{
+  width:100%;
+  height:100%;
+  object-fit:fill;
+  display:block;
+  pointer-events:none;
+}
+
+.cta-bar{
+  position:absolute;
+  left:0;right:0;bottom:clamp(14px, 3.2%, 34px);
+  display:flex;justify-content:center;
+  padding:0 16px;
+  z-index:2;
+}
+
+.cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  text-decoration:none;
+  color:var(--peach);
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-size:clamp(.8rem, 1.7vh, .96rem);
+  padding:12px 30px;
+  border-radius:999px;
+  border:1.5px solid var(--rose-mid);
+  background:linear-gradient(135deg, var(--berry) 0%, var(--wine) 100%);
+  box-shadow:0 10px 26px rgba(69,9,32,.42);
+  opacity:0;pointer-events:none;
+  transition:transform .25s ease, filter .3s ease, box-shadow .3s ease;
+}
+.scene.open .cta{
+  opacity:1;pointer-events:auto;
+  transition:opacity .9s ease 1.1s, transform .25s ease, filter .3s ease, box-shadow .3s ease;
+}
+.cta:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+  box-shadow:0 14px 30px rgba(69,9,32,.52);
+}
+
+/* ---------- Moldura / Fundo Fixo ---------- */
+.vitral-frame-fixed{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+  z-index:2;
+  pointer-events:none;
+  border-radius:12px;
+  opacity:1;
+  transition:opacity .95s ease .45s;
+}
+.scene.open .vitral-frame-fixed{opacity:0}
+
+/* ---------- Vitral em Duas Folhas 3D ---------- */
+.stained-doors{
+  position:absolute;
+  top:2.2%;
+  right:4.5%;
+  bottom:2.2%;
+  left:4.5%;
+  display:flex;
+  transform-style:preserve-3d;
+  z-index:3;
+  cursor:pointer;
+}
+.scene.open .stained-doors{pointer-events:none}
+
+.door{
+  position:relative;
+  width:50%;
+  height:100%;
+  overflow:hidden;
+  transform-style:preserve-3d;
+  transition:transform 2.2s cubic-bezier(.45,0,.15,1), filter 1.6s ease, opacity 1s ease .8s;
+}
+.door.left{transform-origin:left center}
+.door.right{transform-origin:right center}
+
+.door::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at var(--glow-x,100%) 50%, rgba(249,219,189,.58), transparent 70%);
+  opacity:0;pointer-events:none;transition:opacity 1.4s ease;
+}
+.door.left::after{--glow-x:100%}
+.door.right::after{--glow-x:0%}
+
+.scene:not(.open) .stained-doors:hover .door.left{transform:rotateY(-6deg)}
+.scene:not(.open) .stained-doors:hover .door.right{transform:rotateY(6deg)}
+
+.scene.open .door.left{transform:rotateY(-125deg);filter:brightness(1.15) contrast(1.05);opacity:0}
+.scene.open .door.right{transform:rotateY(125deg);filter:brightness(1.15) contrast(1.05);opacity:0}
+.scene.open .door::after{opacity:1}
+
+.glass-img{
+  position:absolute;
+  top:-2.3%;
+  height:104.6%;
+  width:219.8%;
+  object-fit:fill;
+  pointer-events:none;
+}
+.door.left .glass-img{left:-9.8%}
+.door.right .glass-img{left:-109.8%}
+
+.hint{
+  position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  z-index:10;margin:0;padding:8px 20px;border-radius:999px;background:rgba(69,9,32,.82);
+  color:var(--peach);font-style:italic;font-size:clamp(.88rem,2vh,1.1rem);letter-spacing:.05em;
+  backdrop-filter:blur(6px);transition:opacity .5s ease;pointer-events:none;
+}
+.scene.open .hint{opacity:0}
+
+@media (prefers-reduced-motion: reduce){
+  .door,.cta,.hint,.inner,.vitral-frame-fixed{transition-duration:.01s !important;transition-delay:0s !important}
+}
+</style>
+</head>
+<body>
+
+<main class="scene" id="scene">
+  <div class="stage" id="stage">
+    <section class="inner" id="inner" aria-hidden="true">
+      <img class="card-image" id="card-image" alt="Convite de casamento de Ana Elisa e Guilherme">
+      <div class="cta-bar">
+        <a class="cta" id="cta" href="#" rel="noopener" tabindex="-1"></a>
+      </div>
+    </section>
+
+    <img class="vitral-frame-fixed" id="vitral-frame" alt="">
+
+    <div class="stained-doors" id="doors" role="button" tabindex="0" aria-expanded="false" aria-label="Abrir o vitral">
+      <div class="door left"><img class="glass-img" id="vitral-img-left" alt="Vitral esquerdo"></div>
+      <div class="door right"><img class="glass-img" id="vitral-img-right" alt="Vitral direito"></div>
+    </div>
+  </div>
+
+  <p class="hint" id="hint"></p>
+</main>
+
+<script>
+const CONFIG = {
+  fotoVitralUrl: "vitral.jpg",
+  cartaoInternoUrl: "cartao-canva.jpg",
+  dica: "Toque no vitral para abrir",
+  linkTexto: "Acessar o site",
+  linkUrl: "https://noivos.casar.com/guilherme-e-ana-2027-04-24",
+  autoRedirectMs: 0
+};
+
+function tocarSomVitral() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + i * 0.1);
+      gain.gain.setValueAtTime(0.0001, now + i * 0.1);
+      gain.gain.linearRampToValueAtTime(0.04, now + i * 0.1 + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.1 + 2.0);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.1);
+      osc.stop(now + i * 0.1 + 2.1);
+    });
+  } catch (_) {}
+}
+
+(function init() {
+  const scene = document.getElementById("scene");
+  const stage = document.getElementById("stage");
+  const doors = document.getElementById("doors");
+  const inner = document.getElementById("inner");
+  const cta = document.getElementById("cta");
+  const frame = document.getElementById("vitral-frame");
+  const imgL = document.getElementById("vitral-img-left");
+  const imgR = document.getElementById("vitral-img-right");
+  const cardImg = document.getElementById("card-image");
+
+  document.getElementById("hint").textContent = CONFIG.dica;
+  cta.textContent = CONFIG.linkTexto;
+  cta.href = CONFIG.linkUrl;
+
+  if (CONFIG.cartaoInternoUrl) {
+    cardImg.src = CONFIG.cartaoInternoUrl;
+  }
+
+  const probe = new Image();
+  probe.onload = () => {
+    if (probe.naturalWidth && probe.naturalHeight) {
+      stage.style.aspectRatio = `${probe.naturalWidth} / ${probe.naturalHeight}`;
+    }
+    frame.src = CONFIG.fotoVitralUrl;
+    imgL.src = CONFIG.fotoVitralUrl;
+    imgR.src = CONFIG.fotoVitralUrl;
+  };
+  probe.src = CONFIG.fotoVitralUrl;
+
+  let opened = false;
+  function abrirVitral() {
+    if (opened) return;
+    opened = true;
+    tocarSomVitral();
+    scene.classList.add("open");
+    doors.setAttribute("aria-expanded", "true");
+    inner.setAttribute("aria-hidden", "false");
+    cta.tabIndex = 0;
+
+    if (CONFIG.autoRedirectMs > 0) {
+      setTimeout(() => { window.location.href = CONFIG.linkUrl; }, CONFIG.autoRedirectMs);
+    }
+  }
+
+  doors.addEventListener("click", abrirVitral);
+  doors.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      abrirVitral();
+    }
+  });
+})();
+</script>
+</body>
+</html>
