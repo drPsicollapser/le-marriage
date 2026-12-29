@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ana Elisa &amp; Guilherme</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap">
+<style>
+:root{
+  --peach:#F9DBBD;
+  --rose:#FFA5AB;
+  --rose-mid:#DA627D;
+  --berry:#A53860;
+  --wine:#450920;
+  --paper:#efe8dc;
+  --paper-edge:#d8cebe;
+  --ink:#5a5248;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --script:"Pinyon Script","Brush Script MT",cursive;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  min-height:100%;
+  background:radial-gradient(circle at 50% 0%, #f8f4ec 0%, #e7dfd2 100%);
+  color:var(--ink);
+  font-family:var(--serif);
+}
+body.locked{
+  height:100dvh;
+  overflow:hidden;
+}
+body.unlocked{
+  overflow-x:hidden;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* ---------- Camada de abertura: só o envelope abrindo ---------- */
+.envelope-gate{
+  position:fixed;
+  inset:0;
+  z-index:40;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#f5f0e7;
+  cursor:pointer;
+  transition:opacity .7s ease, visibility .7s ease;
+}
+.envelope-gate video,
+.envelope-gate canvas,
+.envelope-gate .fallback-gif{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.envelope-gate .fallback-gif{
+  opacity:0;
+  pointer-events:none;
+}
+.use-gif.opening .envelope-gate .fallback-gif{opacity:1}
+.use-gif.opening .envelope-gate video,
+.use-gif.opening .envelope-gate canvas{opacity:0}
+
+.envelope-gate.done{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.sound-btn{
+  position:fixed;
+  top:max(14px, env(safe-area-inset-top));
+  right:14px;
+  z-index:50;
+  border:1px solid rgba(69,9,32,.24);
+  background:rgba(248,244,236,.92);
+  color:var(--wine);
+  font-family:var(--serif);
+  font-size:.82rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:7px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  backdrop-filter:blur(6px);
+}
+.hint{
+  position:fixed;
+  bottom:max(20px, env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  z-index:45;
+  margin:0;
+  padding:9px 22px;
+  border-radius:999px;
+  background:rgba(69,9,32,.88);
+  color:var(--peach);
+  font-style:italic;
+  font-size:clamp(.88rem, 2vh, 1.08rem);
+  letter-spacing:.05em;
+  pointer-events:none;
+  transition:opacity .35s ease;
+}
+.opening .hint,
+.done ~ .hint{opacity:0}
+
+/* ---------- Documento rolável (estilo PDF) ---------- */
+.pdf-reader{
+  min-height:100dvh;
+  padding:clamp(18px, 4vh, 42px) clamp(12px, 3vw, 24px) clamp(48px, 8vh, 84px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+}
+
+.pdf-topbar{
+  width:min(100%, 860px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 16px;
+  border-radius:10px;
+  background:rgba(255,252,247,.82);
+  border:1px solid rgba(90,82,72,.16);
+  box-shadow:0 6px 20px rgba(42,14,22,.06);
+  font-size:.9rem;
+  color:var(--wine);
+}
+.pdf-topbar .replay-btn{
+  border:1px solid rgba(69,9,32,.28);
+  background:transparent;
+  color:var(--wine);
+  font-family:var(--serif);
+  font-size:.82rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:5px 12px;
+  border-radius:999px;
+  cursor:pointer;
+}
+
+.pdf-sheet{
+  position:relative;
+  width:min(100%, 860px);
+  min-height:1180px;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(255,255,255,.35), rgba(145,126,104,.12) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fffaf2' surfaceScale='0.9'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)' opacity='0.22'/%3E%3C/svg%3E");
+  background-blend-mode:normal, multiply;
+  border-radius:6px;
+  border:1px solid var(--paper-edge);
+  box-shadow:
+    0 24px 60px rgba(42,14,22,.16),
+    inset 0 0 0 10px rgba(255,253,249,.45);
+  padding:clamp(54px, 10vw, 118px) clamp(28px, 8vw, 112px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Moldura ornamental clássica nos 4 cantos */
+.ornament{
+  position:absolute;
+  width:clamp(120px, 24vw, 230px);
+  height:auto;
+  pointer-events:none;
+  opacity:.92;
+  filter:drop-shadow(0 4px 8px rgba(70,56,42,.16));
+}
+.ornament.tl{top:8px;left:8px}
+.ornament.tr{top:8px;right:8px;transform:scaleX(-1)}
+.ornament.bl{bottom:8px;left:8px;transform:scaleY(-1)}
+.ornament.br{bottom:8px;right:8px;transform:scale(-1)}
+
+.frame-lines{
+  position:absolute;
+  inset:clamp(22px, 4.2vw, 48px);
+  border:1.5px solid rgba(132,118,101,.42);
+  pointer-events:none;
+}
+.frame-lines::after{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px solid rgba(132,118,101,.24);
+}
+
+.invite-content{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:620px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(18px, 3.2vh, 34px);
+}
+
+.verse{
+  margin:0;
+  font-style:italic;
+  font-size:clamp(1.02rem, 2.1vw, 1.38rem);
+  line-height:1.5;
+  color:#6c6358;
+}
+
+.blessing{
+  margin:0;
+  font-style:italic;
+  font-size:clamp(1.12rem, 2.3vw, 1.55rem);
+  color:#5b5349;
+}
+
+.parents{
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px 32px;
+  font-style:italic;
+  font-size:clamp(.98rem, 1.95vw, 1.28rem);
+  line-height:1.45;
+  color:#6a6156;
+}
+.parents .side-left{text-align:left}
+.parents .side-right{text-align:right}
+
+.couple{
+  margin:clamp(6px, 1.5vh, 14px) 0;
+  font-family:var(--script);
+  font-weight:400;
+  font-size:clamp(2.8rem, 7.2vw, 5.2rem);
+  line-height:1.08;
+  color:#4e463d;
+  letter-spacing:.01em;
+}
+
+.invite-line{
+  margin:0;
+  font-style:italic;
+  font-size:clamp(1.08rem, 2.2vw, 1.48rem);
+  color:#5c544a;
+}
+
+.details{
+  margin:0;
+  font-style:italic;
+  font-size:clamp(1rem, 2vw, 1.34rem);
+  line-height:1.58;
+  color:#5e564c;
+}
+
+.reception{
+  margin:0;
+  font-style:italic;
+  font-size:clamp(.98rem, 1.95vw, 1.28rem);
+  color:#696055;
+}
+
+.cta-wrap{
+  margin-top:clamp(14px, 3vh, 32px);
+  display:flex;
+  justify-content:center;
+}
+
+.cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  color:var(--peach);
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-size:clamp(.82rem, 1.6vw, .98rem);
+  padding:12px 34px;
+  border-radius:999px;
+  border:1.5px solid var(--rose);
+  background:linear-gradient(135deg, var(--berry) 0%, var(--wine) 100%);
+  box-shadow:0 12px 28px rgba(69,9,32,.26);
+  transition:transform .25s ease, filter .3s ease;
+}
+.cta:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+}
+
+@media (max-width:600px){
+  .pdf-sheet{min-height:920px}
+  .parents{grid-template-columns:1fr;text-align:center}
+  .parents .side-left,.parents .side-right{text-align:center}
+}
+</style>
+</head>
+<body class="locked" id="body">
+
+<button class="sound-btn" id="soundBtn" type="button" aria-pressed="false">Som: ligado</button>
+
+<!-- Somente o envelope abrindo -->
+<div class="envelope-gate" id="envelopeGate" role="button" tabindex="0" aria-label="Abrir o envelope">
+  <video id="envVideo" preload="auto" muted playsinline></video>
+  <canvas id="stillCanvas" aria-hidden="true"></canvas>
+  <img class="fallback-gif" id="gifImg" alt="Envelope abrindo">
+</div>
+<p class="hint" id="hint">Toque no envelope para abrir</p>
+
+<!-- Convite rolável estilo PDF -->
+<main class="pdf-reader" id="pdfReader" aria-hidden="true">
+  <div class="pdf-topbar">
+    <span>Convite de Casamento — Ana Elisa &amp; Guilherme</span>
+    <button class="replay-btn" id="replayBtn" type="button">Ver envelope novamente</button>
+  </div>
+
+  <article class="pdf-sheet">
+    <div class="frame-lines" aria-hidden="true"></div>
+
+    <!-- Cantoneiras ornamentais -->
+    <svg class="ornament tl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 12 H150 C134 26, 118 32, 98 32 C84 32, 74 42, 74 56 C74 78, 60 98, 36 112 L12 126 Z" fill="#f7f3eb" stroke="#b9b0a2" stroke-width="1.5"/>
+      <path d="M24 24 C66 24, 96 42, 114 78 C86 68, 64 78, 54 114 C40 84, 24 64, 24 24 Z" fill="#ebe4d8" stroke="#c7bfb2" stroke-width="1.2"/>
+      <circle cx="42" cy="42" r="14" fill="#f4efe6" stroke="#b9b0a2" stroke-width="1.2"/>
+    </svg>
+    <svg class="ornament tr" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 12 H150 C134 26, 118 32, 98 32 C84 32, 74 42, 74 56 C74 78, 60 98, 36 112 L12 126 Z" fill="#f7f3eb" stroke="#b9b0a2" stroke-width="1.5"/>
+      <path d="M24 24 C66 24, 96 42, 114 78 C86 68, 64 78, 54 114 C40 84, 24 64, 24 24 Z" fill="#ebe4d8" stroke="#c7bfb2" stroke-width="1.2"/>
+      <circle cx="42" cy="42" r="14" fill="#f4efe6" stroke="#b9b0a2" stroke-width="1.2"/>
+    </svg>
+    <svg class="ornament bl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 12 H150 C134 26, 118 32, 98 32 C84 32, 74 42, 74 56 C74 78, 60 98, 36 112 L12 126 Z" fill="#f7f3eb" stroke="#b9b0a2" stroke-width="1.5"/>
+      <path d="M24 24 C66 24, 96 42, 114 78 C86 68, 64 78, 54 114 C40 84, 24 64, 24 24 Z" fill="#ebe4d8" stroke="#c7bfb2" stroke-width="1.2"/>
+      <circle cx="42" cy="42" r="14" fill="#f4efe6" stroke="#b9b0a2" stroke-width="1.2"/>
+    </svg>
+    <svg class="ornament br" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 12 H150 C134 26, 118 32, 98 32 C84 32, 74 42, 74 56 C74 78, 60 98, 36 112 L12 126 Z" fill="#f7f3eb" stroke="#b9b0a2" stroke-width="1.5"/>
+      <path d="M24 24 C66 24, 96 42, 114 78 C86 68, 64 78, 54 114 C40 84, 24 64, 24 24 Z" fill="#ebe4d8" stroke="#c7bfb2" stroke-width="1.2"/>
+      <circle cx="42" cy="42" r="14" fill="#f4efe6" stroke="#b9b0a2" stroke-width="1.2"/>
+    </svg>
+
+    <div class="invite-content">
+      <p class="verse">E, sobre tudo isto, revesti-vos de amor, que é o vínculo da perfeição. Colossenses 3:14.</p>
+
+      <p class="blessing">Com a benção de Deus e de seus pais,</p>
+
+      <div class="parents">
+        <div class="side-left">
+          Ramon Gomes Esteves<br>
+          Miriam Selma de Assus Gimes
+        </div>
+        <div class="side-right">
+          Renato Miguel<br>
+          Leila Reis Miguel
+        </div>
+      </div>
+
+      <h1 class="couple">Ana Elisa e Guilherme</h1>
+
+      <p class="invite-line">convidam para a cerimônia de casamento</p>
+
+      <p class="details">
+        a realizar-se às quinze horas e trinta minutos do dia 24 de abril de 2027, no
+        Cerimonial Ítalo Lounge, localizado na Rua Renato Nascimento Daher Carneiro, n°
+        1.036, Ilha do Boi, Vitória – ES.
+      </p>
+
+      <p class="reception">Após a cerimônia, os convidados serão recepcionados no mesmo local.</p>
+
+      <div class="cta-wrap">
+        <a class="cta" id="cta" href="https://noivos.casar.com/guilherme-e-ana-2027-04-24" rel="noopener">Acessar o site</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<script>
+const CONFIG = {
+  videoUrl: "envelope.mp4",
+  gifFallbackUrl: "download.gif",
+  posterUrl: "",
+  tempoRevelacaoFallbackMs: 1800,
+  linkUrl: "https://noivos.casar.com/guilherme-e-ana-2027-04-24"
+};
+
+let somAtivo = true;
+
+function getAudioCtx() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  if (!window.__envAudioCtx) window.__envAudioCtx = new AudioCtx();
+  if (window.__envAudioCtx.state === "suspended") window.__envAudioCtx.resume();
+  return window.__envAudioCtx;
+}
+
+function criarRuido(ctx, duracao) {
+  const len = Math.floor(ctx.sampleRate * duracao);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const ch = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) {
+    ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.42));
+  }
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  return src;
+}
+
+function tocarSomEnvelope(ctx) {
+  const now = ctx.currentTime;
+
+  const pop = ctx.createOscillator();
+  const popGain = ctx.createGain();
+  pop.type = "triangle";
+  pop.frequency.setValueAtTime(260, now);
+  pop.frequency.exponentialRampToValueAtTime(70, now + 0.08);
+  popGain.gain.setValueAtTime(0.14, now);
+  popGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+  pop.connect(popGain);
+  popGain.connect(ctx.destination);
+  pop.start(now);
+  pop.stop(now + 0.1);
+
+  const paper = criarRuido(ctx, 0.42);
+  const filter = ctx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(1700, now + 0.05);
+  filter.frequency.exponentialRampToValueAtTime(580, now + 0.45);
+  filter.Q.value = 1.5;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.0001, now + 0.05);
+  gain.gain.linearRampToValueAtTime(0.2, now + 0.12);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.46);
+  paper.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+  paper.start(now + 0.05);
+}
+
+function tocarAcorde(ctx) {
+  const now = ctx.currentTime;
+  [261.63, 329.63, 392.00, 523.25, 659.25].forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now + i * 0.09);
+    gain.gain.setValueAtTime(0.0001, now + i * 0.09);
+    gain.gain.linearRampToValueAtTime(0.032, now + i * 0.09 + 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 1.9);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now + i * 0.09);
+    osc.stop(now + i * 0.09 + 2.0);
+  });
+}
+
+(function init() {
+  const body = document.getElementById("body");
+  const gate = document.getElementById("envelopeGate");
+  const envVideo = document.getElementById("envVideo");
+  const stillCanvas = document.getElementById("stillCanvas");
+  const gifImg = document.getElementById("gifImg");
+  const pdfReader = document.getElementById("pdfReader");
+  const soundBtn = document.getElementById("soundBtn");
+  const replayBtn = document.getElementById("replayBtn");
+  const cta = document.getElementById("cta");
+
+  cta.href = CONFIG.linkUrl;
+
+  let videoDisponivel = false;
+  let timer = null;
+  let opening = false;
+
+  function liberarConvite() {
+    clearTimeout(timer);
+    gate.classList.add("done");
+    body.classList.remove("locked");
+    body.classList.add("unlocked");
+    pdfReader.setAttribute("aria-hidden", "false");
+  }
+
+  function desenharPosterFallback() {
+    const ctx = stillCanvas.getContext("2d");
+    if (!ctx) return;
+    const img = new Image();
+    img.onload = () => {
+      stillCanvas.width = img.naturalWidth || 1200;
+      stillCanvas.height = img.naturalHeight || 900;
+      try { ctx.drawImage(img, 0, 0, stillCanvas.width, stillCanvas.height); } catch (_) {}
+    };
+    img.src = CONFIG.posterUrl || CONFIG.gifFallbackUrl;
+  }
+
+  if (CONFIG.videoUrl) {
+    envVideo.src = CONFIG.videoUrl;
+    envVideo.addEventListener("loadeddata", () => {
+      videoDisponivel = true;
+      envVideo.pause();
+      envVideo.currentTime = 0;
+      stillCanvas.style.display = "none";
+    });
+    envVideo.addEventListener("error", () => {
+      videoDisponivel = false;
+      body.classList.add("use-gif");
+      desenharPosterFallback();
+    });
+    envVideo.addEventListener("ended", () => {
+      setTimeout(liberarConvite, 150);
+    });
+  } else {
+    body.classList.add("use-gif");
+    desenharPosterFallback();
+  }
+
+  soundBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    somAtivo = !somAtivo;
+    soundBtn.textContent = somAtivo ? "Som: ligado" : "Som: mudo";
+    soundBtn.setAttribute("aria-pressed", String(!somAtivo));
+  });
+
+  function abrirEnvelope() {
+    if (opening) return;
+    opening = true;
+    body.classList.add("opening");
+
+    if (somAtivo) {
+      try {
+        const ctx = getAudioCtx();
+        if (ctx) {
+          tocarSomEnvelope(ctx);
+          setTimeout(() => tocarAcorde(ctx), 650);
+        }
+      } catch (_) {}
+    }
+
+    if (videoDisponivel) {
+      envVideo.currentTime = 0;
+      envVideo.play().catch(() => {
+        timer = setTimeout(liberarConvite, CONFIG.tempoRevelacaoFallbackMs);
+      });
+      timer = setTimeout(liberarConvite, 9000);
+    } else {
+      gifImg.src = "";
+      gifImg.src = `${CONFIG.gifFallbackUrl}?t=${Date.now()}`;
+      timer = setTimeout(liberarConvite, CONFIG.tempoRevelacaoFallbackMs);
+    }
+  }
+
+  replayBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    opening = false;
+    body.classList.remove("opening", "unlocked");
+    body.classList.add("locked");
+    gate.classList.remove("done");
+    pdfReader.setAttribute("aria-hidden", "true");
+    if (videoDisponivel) {
+      envVideo.pause();
+      envVideo.currentTime = 0;
+    }
+  });
+
+  gate.addEventListener("click", abrirEnvelope);
+  gate.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      abrirEnvelope();
+    }
+  });
+})();
+</script>
+</body>
+</html>
